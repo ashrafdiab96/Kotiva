@@ -138,6 +138,6 @@ return [
     |
     */
 
-    'asset_version' => env('KOTIVA_ASSET_VERSION', 'k2'),
+    'asset_version' => env('KOTIVA_ASSET_VERSION', 'k3'),
 
 ];

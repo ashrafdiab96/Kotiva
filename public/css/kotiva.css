@@ -1034,7 +1034,7 @@ input, textarea, select { font: inherit; }
 }
 .footer-brand-logo { height: 28px; margin-bottom: 16px; }
 .footer-tagline { font-size: 13px; color: var(--fg-mid); line-height: 1.6; max-width: 240px; }
-.footer-social { display: flex; gap: 12px; margin-top: 24px; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .footer-social a,
 .footer-social .footer-social-icon {
   width: 36px; height: 36px;
@@ -1046,20 +1046,7 @@ input, textarea, select { font: inherit; }
   transition: all var(--transition);
 }
 .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
-/* Pending accounts: visible brand presence, deliberately NOT interactive.
-   No href, no pointer, no hover-accent -- so nothing invites a click that
-   would go nowhere (the C1-4 defect). Swap span -> a to activate. */
-.footer-social .footer-social-icon { opacity: 0.5; cursor: default; }
-.footer-social-soon {
-  display: block;
-  margin-top: 10px;
-  font-family: var(--font-display);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--fg-mid); /* --fg-dim measured 4.43:1 on the --bg-alt footer */
-}
+.footer-social a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
 .footer-col-title {
   font-family: var(--font-ui);
   font-size: 11px;
@@ -1550,6 +1537,7 @@ textarea.form-control { min-height: 140px; resize: vertical; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
   .footer-main > div:first-child { text-align: center; } /* centre logo on mobile */
   .footer-main > div:first-child .footer-social { justify-content: center; }
+  .footer-main > div:first-child .footer-tagline { margin-inline: auto; }
   .ritual-grid { grid-template-columns: repeat(3, 1fr); }
   .step-cards { grid-template-columns: repeat(2, 1fr); }
   .category-grid { grid-template-columns: repeat(2, 1fr); }
