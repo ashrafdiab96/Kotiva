@@ -4,7 +4,7 @@
   <title>kotiva™ — Doctor-Approved Skincare</title>
   <meta name="description" content="Doctor-approved skincare, perfected by science and tailored for you. Explore 25 products formulated with clinically proven ingredients across cleansers, serums, SPF, body and hair care." />
   <link rel="preload" as="image" href="{{ asset('img/hero/cover%2002.webp') }}" media="(min-width: 768px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="{{ asset('img/hero/4.jpeg') }}" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="{{ asset('img/hero/cover%20mobile.webp') }}" media="(max-width: 767px)" fetchpriority="high" />
   <link rel="canonical" href="{{ config('app.url') }}/" />
   <meta property="og:title" content="kotiva™ — Doctor-Approved Skincare" />
   <meta property="og:description" content="Doctor-approved skincare, perfected by science and tailored for you. Explore 25 products formulated with clinically proven ingredients for every skin type." />
@@ -63,7 +63,7 @@
   <h1 class="hero-banner-title">kotiva™ — Doctor-Approved Skincare</h1>
   <a class="hero-banner-slide is-active" href="{{ route('routine-finder') }}" aria-label="Right-sized for your routine — build your kit in 7 questions">
     <picture>
-      <source media="(max-width: 767px)" srcset="{{ asset('img/hero/4.jpeg') }}" width="2048" height="3072" />
+      <source media="(max-width: 767px)" srcset="{{ asset('img/hero/cover%20mobile.webp') }}" width="1080" height="1620" />
       <img src="{{ asset('img/hero/cover%2002.webp') }}" width="2560" height="1440" alt="Right-sized for your routine. Build your customized routine kit in 7 questions — a basket of kotiva products." fetchpriority="high" />
     </picture>
   </a>
