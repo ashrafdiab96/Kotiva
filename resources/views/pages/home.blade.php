@@ -59,15 +59,73 @@
 <!-- ═══════════════════════════════════════
      HERO — campaign banner
 ═══════════════════════════════════════ -->
-<section class="hero-banner" aria-label="Kotiva campaign">
+<section class="hero-banner" aria-roledescription="carousel" aria-label="Kotiva campaigns">
   <h1 class="hero-banner-title">kotiva™ — Doctor-Approved Skincare</h1>
-  <a class="hero-banner-slide is-active" href="{{ route('routine-finder') }}" aria-label="Right-sized for your routine — build your kit in 7 questions">
+  <a class="hero-banner-slide is-active" href="{{ route('routine-finder') }}" aria-roledescription="slide" aria-label="1 of 2: Right-sized for your routine — build your kit in 7 questions">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ asset('img/hero/cover%20mobile.webp') }}" width="1080" height="1620" />
       <img src="{{ asset('img/hero/cover%2002.webp') }}" width="2560" height="1440" alt="Right-sized for your routine. Build your customized routine kit in 7 questions — a basket of kotiva products." fetchpriority="high" />
     </picture>
   </a>
+  <a class="hero-banner-slide" href="{{ Salla::storeUrl() }}" aria-roledescription="slide" aria-label="2 of 2: 25+ formulas, each built around one job — shop the range" aria-hidden="true" tabindex="-1">
+    <picture>
+      <source media="(max-width: 767px)" srcset="{{ asset('img/hero/3.jpeg') }}" width="2048" height="3072" />
+      <img src="{{ asset('img/hero/1.jpeg') }}" width="5461" height="3072" alt="25+ formulas, each built around one job. Doctor-approved skincare for stress-free routines — three women holding kotiva products." loading="lazy" />
+    </picture>
+  </a>
+  <button type="button" class="hero-banner-arrow hero-banner-prev" aria-label="Previous slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button type="button" class="hero-banner-arrow hero-banner-next" aria-label="Next slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <div class="hero-banner-dots" role="group" aria-label="Choose slide">
+    <button type="button" class="hero-banner-dot is-active" aria-label="Show slide 1" aria-current="true"></button>
+    <button type="button" class="hero-banner-dot" aria-label="Show slide 2"></button>
+  </div>
 </section>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var slides = root.querySelectorAll('.hero-banner-slide');
+  var dots = root.querySelectorAll('.hero-banner-dot');
+  var current = 0, timer = null, INTERVAL = 5000;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach(function (s, n) {
+      var on = n === current;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      s.tabIndex = on ? 0 : -1;
+    });
+    dots.forEach(function (d, n) {
+      d.classList.toggle('is-active', n === current);
+      if (n === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  function start() { if (!reduce && !timer) timer = setInterval(function () { show(current + 1); }, INTERVAL); }
+  function stop() { clearInterval(timer); timer = null; }
+
+  function go(i) { stop(); show(i); start(); }
+  dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+  root.querySelector('.hero-banner-prev').addEventListener('click', function () { go(current - 1); });
+  root.querySelector('.hero-banner-next').addEventListener('click', function () { go(current + 1); });
+
+  /* Swipe on touch devices */
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  start();
+})();
+</script>
 
 <!-- ═══════════════════════════════════════
      MARQUEE STRIP
